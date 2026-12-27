@@ -1,0 +1,94 @@
+INFO:root:Namespace(model_name='SGLWA', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-25 19:31:39 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 256                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 10                  
+ emb_size           | 64                  
+ epoch              | 200                 
+ eval_batch_size    | 256                 
+ gpu                | 0                   
+ l2                 | 1e-06               
+ lr                 | 0.001               
+ main_metric        | NDCG@20             
+ n_layers           | 3                   
+ num_neg            | 1                   
+ num_workers        | 5                   
+ optimizer          | Adam                
+ random_seed        | 83                  
+ save_final_results | 1                   
+ ssl_tau            | 0.2                 
+ ssl_weight         | 0.1                 
+ test_all           | 1                   
+ topk               | 5,10,20,50          
+===========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 1497344
+INFO:root:SGLWA(
+  (encoder): LGCNEncoderSGL(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.cuda.FloatTensor of size 8714x64 (cuda:0)]
+        (user_emb): Parameter containing: [torch.cuda.FloatTensor of size 14682x64 (cuda:0)]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0005,NDCG@5:0.0003,HR@10:0.0010,NDCG@10:0.0004,HR@20:0.0023,NDCG@20:0.0008,HR@50:0.0066,NDCG@50:0.0016)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.9641 [24.8 s]	dev=(HR@20:0.0081,NDCG@20:0.0040) [28.9 s] *
+INFO:root:Epoch 2     loss=0.9630 [23.8 s]	dev=(HR@20:0.0115,NDCG@20:0.0054) [37.2 s] *
+INFO:root:Epoch 3     loss=0.9623 [24.4 s]	dev=(HR@20:0.0148,NDCG@20:0.0072) [36.7 s] *
+INFO:root:Epoch 4     loss=0.9615 [24.7 s]	dev=(HR@20:0.0224,NDCG@20:0.0107) [34.1 s] *
+INFO:root:Epoch 5     loss=0.9601 [12.7 s]	dev=(HR@20:0.0306,NDCG@20:0.0141) [16.5 s] *
+INFO:root:Epoch 6     loss=0.9576 [12.8 s]	dev=(HR@20:0.0398,NDCG@20:0.0176) [16.2 s] *
+INFO:root:Epoch 7     loss=0.9524 [12.6 s]	dev=(HR@20:0.0510,NDCG@20:0.0228) [25.1 s] *
+INFO:root:Epoch 8     loss=0.9407 [25.0 s]	dev=(HR@20:0.0619,NDCG@20:0.0273) [34.0 s] *
+INFO:root:Epoch 9     loss=0.9155 [26.5 s]	dev=(HR@20:0.0719,NDCG@20:0.0319) [35.8 s] *
+INFO:root:Epoch 10    loss=0.8745 [25.8 s]	dev=(HR@20:0.0790,NDCG@20:0.0352) [37.3 s] *
+INFO:root:Epoch 11    loss=0.8205 [26.7 s]	dev=(HR@20:0.0850,NDCG@20:0.0381) [38.7 s] *
+INFO:root:Epoch 12    loss=0.7534 [27.4 s]	dev=(HR@20:0.0939,NDCG@20:0.0414) [38.4 s] *
+INFO:root:Epoch 13    loss=0.6625 [26.7 s]	dev=(HR@20:0.0976,NDCG@20:0.0432) [35.7 s] *
+INFO:root:Epoch 14    loss=0.5798 [26.3 s]	dev=(HR@20:0.0994,NDCG@20:0.0442) [37.3 s] *
+INFO:root:Epoch 15    loss=0.5276 [23.8 s]	dev=(HR@20:0.1015,NDCG@20:0.0450) [36.1 s] *
+INFO:root:Epoch 16    loss=0.4902 [24.7 s]	dev=(HR@20:0.1026,NDCG@20:0.0456) [31.8 s] *
+INFO:root:Epoch 17    loss=0.4618 [22.7 s]	dev=(HR@20:0.1029,NDCG@20:0.0460) [30.6 s] *
+INFO:root:Epoch 18    loss=0.4401 [23.7 s]	dev=(HR@20:0.1046,NDCG@20:0.0468) [36.2 s] *
+INFO:root:Epoch 19    loss=0.4238 [25.7 s]	dev=(HR@20:0.1044,NDCG@20:0.0470) [36.3 s] *
+INFO:root:Epoch 20    loss=0.4100 [25.3 s]	dev=(HR@20:0.1050,NDCG@20:0.0473) [36.4 s] *
+INFO:root:Epoch 21    loss=0.3992 [25.5 s]	dev=(HR@20:0.1044,NDCG@20:0.0473) [36.1 s]
+INFO:root:Epoch 22    loss=0.3905 [27.5 s]	dev=(HR@20:0.1048,NDCG@20:0.0473) [38.2 s] *
+INFO:root:Epoch 23    loss=0.3835 [25.6 s]	dev=(HR@20:0.1050,NDCG@20:0.0474) [37.0 s] *
+INFO:root:Epoch 24    loss=0.3779 [26.1 s]	dev=(HR@20:0.1048,NDCG@20:0.0475) [36.9 s] *
+INFO:root:Epoch 25    loss=0.3727 [25.8 s]	dev=(HR@20:0.1050,NDCG@20:0.0476) [36.4 s] *
+INFO:root:Epoch 26    loss=0.3694 [25.2 s]	dev=(HR@20:0.1050,NDCG@20:0.0478) [34.9 s] *
+INFO:root:Epoch 27    loss=0.3664 [25.5 s]	dev=(HR@20:0.1050,NDCG@20:0.0476) [35.4 s]
+INFO:root:Epoch 28    loss=0.3641 [24.2 s]	dev=(HR@20:0.1046,NDCG@20:0.0476) [35.7 s]
+INFO:root:Epoch 29    loss=0.3615 [25.9 s]	dev=(HR@20:0.1051,NDCG@20:0.0478) [38.0 s] *
+INFO:root:Epoch 30    loss=0.3600 [25.9 s]	dev=(HR@20:0.1048,NDCG@20:0.0476) [39.0 s]
+INFO:root:Epoch 31    loss=0.3583 [23.7 s]	dev=(HR@20:0.1046,NDCG@20:0.0475) [29.6 s]
+INFO:root:Epoch 32    loss=0.3567 [22.6 s]	dev=(HR@20:0.1050,NDCG@20:0.0475) [29.8 s]
+INFO:root:Epoch 33    loss=0.3557 [24.9 s]	dev=(HR@20:0.1050,NDCG@20:0.0475) [37.3 s]
+INFO:root:Epoch 34    loss=0.3553 [25.0 s]	dev=(HR@20:0.1053,NDCG@20:0.0476) [37.5 s]
+INFO:root:Epoch 35    loss=0.3544 [24.7 s]	dev=(HR@20:0.1055,NDCG@20:0.0475) [38.0 s]
+INFO:root:Epoch 36    loss=0.3532 [25.9 s]	dev=(HR@20:0.1063,NDCG@20:0.0476) [33.6 s]
+INFO:root:Epoch 37    loss=0.3530 [22.4 s]	dev=(HR@20:0.1050,NDCG@20:0.0472) [36.9 s]
+INFO:root:Epoch 38    loss=0.3520 [27.4 s]	dev=(HR@20:0.1059,NDCG@20:0.0475) [39.2 s]
+INFO:root:Early stop at 38 based on dev result.
+INFO:root:
+Best Iter(dev)=   29	 dev=(HR@20:0.1051,NDCG@20:0.0478) [2241.6 s] 
+INFO:root:Load model from ../model/SGLWA/SGLWA__Grocery_and_Gourmet_Food__83__lr=0.001__l2=1e-06__emb_size=64__n_layers=3__batch_size=256__ssl_weight=0.1__ssl_tau=0.2.pt
+INFO:root:
+Dev  After Training: (HR@5:0.0463,NDCG@5:0.0313,HR@10:0.0719,NDCG@10:0.0395,HR@20:0.1051,NDCG@20:0.0478,HR@50:0.1695,NDCG@50:0.0605)
+INFO:root:
+Test After Training: (HR@5:0.0306,NDCG@5:0.0199,HR@10:0.0483,NDCG@10:0.0256,HR@20:0.0715,NDCG@20:0.0314,HR@50:0.1204,NDCG@50:0.0411)
+INFO:root:Saving top-100 recommendation results to: ../log/SGLWA\SGLWA__Grocery_and_Gourmet_Food__83__lr=0\rec-SGLWA-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../log/SGLWA\SGLWA__Grocery_and_Gourmet_Food__83__lr=0\rec-SGLWA-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-25 20:12:19 ---------------------------------------------

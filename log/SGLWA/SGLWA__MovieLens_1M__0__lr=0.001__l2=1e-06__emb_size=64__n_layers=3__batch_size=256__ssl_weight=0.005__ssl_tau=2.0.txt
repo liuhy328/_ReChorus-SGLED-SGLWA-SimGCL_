@@ -1,0 +1,92 @@
+INFO:root:Namespace(model_name='SGLWA', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-27 18:13:56 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 256         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0           
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 200         
+ eval_batch_size    | 256         
+ gpu                | 0           
+ l2                 | 1e-06       
+ lr                 | 0.001       
+ main_metric        | NDCG@20     
+ n_layers           | 3           
+ num_neg            | 1           
+ num_workers        | 5           
+ optimizer          | Adam        
+ random_seed        | 0           
+ save_final_results | 1           
+ ssl_tau            | 2.0         
+ ssl_weight         | 0.005       
+ test_all           | 1           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from data/MovieLens_1M\BaseReader.pkl
+INFO:root:#params: 586176
+INFO:root:SGLWA(
+  (encoder): LGCNEncoderSGL(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.cuda.FloatTensor of size 3126x64 (cuda:0)]
+        (user_emb): Parameter containing: [torch.cuda.FloatTensor of size 6033x64 (cuda:0)]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0021,NDCG@5:0.0014,HR@10:0.0056,NDCG@10:0.0024,HR@20:0.0077,NDCG@20:0.0030,HR@50:0.0184,NDCG@50:0.0051)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.4318 [61.8 s]	dev=(HR@20:0.0988,NDCG@20:0.0416) [18.3 s] *
+INFO:root:Epoch 2     loss=0.3451 [59.8 s]	dev=(HR@20:0.1011,NDCG@20:0.0438) [18.3 s] *
+INFO:root:Epoch 3     loss=0.3343 [59.0 s]	dev=(HR@20:0.1011,NDCG@20:0.0451) [18.5 s] *
+INFO:root:Epoch 4     loss=0.3239 [59.6 s]	dev=(HR@20:0.1054,NDCG@20:0.0475) [17.9 s] *
+INFO:root:Epoch 5     loss=0.3120 [59.1 s]	dev=(HR@20:0.1097,NDCG@20:0.0496) [18.2 s] *
+INFO:root:Epoch 6     loss=0.3029 [60.0 s]	dev=(HR@20:0.1109,NDCG@20:0.0511) [18.7 s] *
+INFO:root:Epoch 7     loss=0.2967 [59.9 s]	dev=(HR@20:0.1151,NDCG@20:0.0521) [18.2 s] *
+INFO:root:Epoch 8     loss=0.2926 [59.7 s]	dev=(HR@20:0.1116,NDCG@20:0.0502) [17.9 s]
+INFO:root:Epoch 9     loss=0.2888 [58.8 s]	dev=(HR@20:0.1163,NDCG@20:0.0510) [18.3 s]
+INFO:root:Epoch 10    loss=0.2861 [60.1 s]	dev=(HR@20:0.1190,NDCG@20:0.0511) [17.6 s]
+INFO:root:Epoch 11    loss=0.2832 [58.9 s]	dev=(HR@20:0.1175,NDCG@20:0.0516) [18.4 s]
+INFO:root:Epoch 12    loss=0.2808 [56.3 s]	dev=(HR@20:0.1202,NDCG@20:0.0520) [18.9 s]
+INFO:root:Epoch 13    loss=0.2770 [68.0 s]	dev=(HR@20:0.1202,NDCG@20:0.0527) [20.7 s] *
+INFO:root:Epoch 14    loss=0.2737 [72.3 s]	dev=(HR@20:0.1198,NDCG@20:0.0518) [20.2 s]
+INFO:root:Epoch 15    loss=0.2734 [71.0 s]	dev=(HR@20:0.1226,NDCG@20:0.0524) [20.1 s]
+INFO:root:Epoch 16    loss=0.2717 [72.3 s]	dev=(HR@20:0.1218,NDCG@20:0.0519) [20.0 s]
+INFO:root:Epoch 17    loss=0.2691 [70.9 s]	dev=(HR@20:0.1187,NDCG@20:0.0520) [19.1 s]
+INFO:root:Epoch 18    loss=0.2677 [70.9 s]	dev=(HR@20:0.1249,NDCG@20:0.0539) [20.9 s] *
+INFO:root:Epoch 19    loss=0.2676 [72.0 s]	dev=(HR@20:0.1214,NDCG@20:0.0525) [19.5 s]
+INFO:root:Epoch 20    loss=0.2663 [70.7 s]	dev=(HR@20:0.1253,NDCG@20:0.0537) [17.8 s]
+INFO:root:Epoch 21    loss=0.2648 [68.1 s]	dev=(HR@20:0.1249,NDCG@20:0.0528) [20.2 s]
+INFO:root:Epoch 22    loss=0.2631 [71.1 s]	dev=(HR@20:0.1265,NDCG@20:0.0538) [19.8 s]
+INFO:root:Epoch 23    loss=0.2632 [72.2 s]	dev=(HR@20:0.1230,NDCG@20:0.0524) [20.8 s]
+INFO:root:Epoch 24    loss=0.2624 [71.5 s]	dev=(HR@20:0.1249,NDCG@20:0.0531) [21.0 s]
+INFO:root:Epoch 25    loss=0.2615 [70.4 s]	dev=(HR@20:0.1202,NDCG@20:0.0524) [21.3 s]
+INFO:root:Epoch 26    loss=0.2602 [71.2 s]	dev=(HR@20:0.1222,NDCG@20:0.0533) [20.5 s]
+INFO:root:Epoch 27    loss=0.2601 [71.7 s]	dev=(HR@20:0.1249,NDCG@20:0.0547) [20.2 s] *
+INFO:root:Epoch 28    loss=0.2585 [71.9 s]	dev=(HR@20:0.1261,NDCG@20:0.0545) [20.6 s]
+INFO:root:Epoch 29    loss=0.2580 [73.2 s]	dev=(HR@20:0.1233,NDCG@20:0.0541) [20.8 s]
+INFO:root:Epoch 30    loss=0.2576 [72.2 s]	dev=(HR@20:0.1183,NDCG@20:0.0521) [18.2 s]
+INFO:root:Epoch 31    loss=0.2572 [68.8 s]	dev=(HR@20:0.1233,NDCG@20:0.0537) [20.4 s]
+INFO:root:Epoch 32    loss=0.2566 [70.7 s]	dev=(HR@20:0.1230,NDCG@20:0.0528) [20.3 s]
+INFO:root:Epoch 33    loss=0.2574 [70.7 s]	dev=(HR@20:0.1206,NDCG@20:0.0531) [20.9 s]
+INFO:root:Epoch 34    loss=0.2565 [72.1 s]	dev=(HR@20:0.1183,NDCG@20:0.0521) [20.7 s]
+INFO:root:Epoch 35    loss=0.2562 [71.3 s]	dev=(HR@20:0.1187,NDCG@20:0.0525) [20.3 s]
+INFO:root:Epoch 36    loss=0.2559 [69.2 s]	dev=(HR@20:0.1202,NDCG@20:0.0529) [20.5 s]
+INFO:root:Early stop at 36 based on dev result.
+INFO:root:
+Best Iter(dev)=   27	 dev=(HR@20:0.1249,NDCG@20:0.0547) [3125.9 s] 
+INFO:root:Load model from ../model/SGLWA/SGLWA__MovieLens_1M__0__lr=0.001__l2=1e-06__emb_size=64__n_layers=3__batch_size=256__ssl_weight=0.005__ssl_tau=2.0.pt
+INFO:root:
+Dev  After Training: (HR@5:0.0496,NDCG@5:0.0340,HR@10:0.0765,NDCG@10:0.0425,HR@20:0.1249,NDCG@20:0.0547,HR@50:0.2229,NDCG@50:0.0740)
+INFO:root:
+Test After Training: (HR@5:0.0456,NDCG@5:0.0291,HR@10:0.0772,NDCG@10:0.0393,HR@20:0.1197,NDCG@20:0.0499,HR@50:0.2109,NDCG@50:0.0678)
+INFO:root:Saving top-100 recommendation results to: ../log/SGLWA\SGLWA__MovieLens_1M__0__lr=0\rec-SGLWA-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../log/SGLWA\SGLWA__MovieLens_1M__0__lr=0\rec-SGLWA-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-27 19:07:53 ---------------------------------------------

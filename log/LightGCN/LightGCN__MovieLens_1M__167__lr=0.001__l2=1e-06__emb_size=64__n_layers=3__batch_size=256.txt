@@ -1,0 +1,84 @@
+INFO:root:Namespace(model_name='LightGCN', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 09:42:01 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 256         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0           
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 200         
+ eval_batch_size    | 256         
+ gpu                | 0           
+ l2                 | 1e-06       
+ lr                 | 0.001       
+ main_metric        | NDCG@20     
+ n_layers           | 3           
+ num_neg            | 1           
+ num_workers        | 5           
+ optimizer          | Adam        
+ random_seed        | 167         
+ save_final_results | 1           
+ test_all           | 1           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from data/MovieLens_1M\BaseReader.pkl
+INFO:root:#params: 586176
+INFO:root:LightGCN(
+  (encoder): LGCNEncoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.cuda.FloatTensor of size 3126x64 (cuda:0)]
+        (user_emb): Parameter containing: [torch.cuda.FloatTensor of size 6033x64 (cuda:0)]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0007,NDCG@5:0.0005,HR@10:0.0021,NDCG@10:0.0009,HR@20:0.0056,NDCG@20:0.0018,HR@50:0.0191,NDCG@50:0.0044)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.3685 [53.6 s]	dev=(HR@20:0.0867,NDCG@20:0.0373) [9.8 s] *
+INFO:root:Epoch 2     loss=0.3402 [53.0 s]	dev=(HR@20:0.0909,NDCG@20:0.0381) [9.8 s] *
+INFO:root:Epoch 3     loss=0.3256 [52.8 s]	dev=(HR@20:0.0956,NDCG@20:0.0411) [9.8 s] *
+INFO:root:Epoch 4     loss=0.2985 [53.3 s]	dev=(HR@20:0.1027,NDCG@20:0.0435) [9.8 s] *
+INFO:root:Epoch 5     loss=0.2858 [51.8 s]	dev=(HR@20:0.1003,NDCG@20:0.0425) [10.0 s]
+INFO:root:Epoch 6     loss=0.2813 [52.2 s]	dev=(HR@20:0.1015,NDCG@20:0.0434) [9.7 s]
+INFO:root:Epoch 7     loss=0.2744 [52.5 s]	dev=(HR@20:0.1019,NDCG@20:0.0448) [9.8 s] *
+INFO:root:Epoch 8     loss=0.2630 [53.1 s]	dev=(HR@20:0.1062,NDCG@20:0.0489) [9.8 s] *
+INFO:root:Epoch 9     loss=0.2529 [52.3 s]	dev=(HR@20:0.1097,NDCG@20:0.0506) [9.8 s] *
+INFO:root:Epoch 10    loss=0.2453 [53.3 s]	dev=(HR@20:0.1093,NDCG@20:0.0508) [9.8 s] *
+INFO:root:Epoch 11    loss=0.2400 [52.2 s]	dev=(HR@20:0.1132,NDCG@20:0.0502) [9.7 s]
+INFO:root:Epoch 12    loss=0.2370 [52.9 s]	dev=(HR@20:0.1124,NDCG@20:0.0503) [9.7 s]
+INFO:root:Epoch 13    loss=0.2354 [52.5 s]	dev=(HR@20:0.1148,NDCG@20:0.0501) [9.8 s]
+INFO:root:Epoch 14    loss=0.2323 [53.1 s]	dev=(HR@20:0.1163,NDCG@20:0.0501) [9.8 s]
+INFO:root:Epoch 15    loss=0.2305 [52.1 s]	dev=(HR@20:0.1206,NDCG@20:0.0516) [9.8 s] *
+INFO:root:Epoch 16    loss=0.2271 [53.2 s]	dev=(HR@20:0.1214,NDCG@20:0.0517) [9.8 s] *
+INFO:root:Epoch 17    loss=0.2247 [52.4 s]	dev=(HR@20:0.1249,NDCG@20:0.0530) [9.8 s] *
+INFO:root:Epoch 18    loss=0.2220 [52.9 s]	dev=(HR@20:0.1226,NDCG@20:0.0523) [9.8 s]
+INFO:root:Epoch 19    loss=0.2194 [52.8 s]	dev=(HR@20:0.1245,NDCG@20:0.0528) [9.9 s]
+INFO:root:Epoch 20    loss=0.2180 [52.8 s]	dev=(HR@20:0.1237,NDCG@20:0.0536) [10.0 s] *
+INFO:root:Epoch 21    loss=0.2152 [52.8 s]	dev=(HR@20:0.1296,NDCG@20:0.0555) [9.8 s] *
+INFO:root:Epoch 22    loss=0.2150 [52.9 s]	dev=(HR@20:0.1265,NDCG@20:0.0536) [9.8 s]
+INFO:root:Epoch 23    loss=0.2136 [53.0 s]	dev=(HR@20:0.1194,NDCG@20:0.0520) [9.8 s]
+INFO:root:Epoch 24    loss=0.2124 [52.5 s]	dev=(HR@20:0.1233,NDCG@20:0.0534) [9.7 s]
+INFO:root:Epoch 25    loss=0.2113 [53.1 s]	dev=(HR@20:0.1257,NDCG@20:0.0525) [9.8 s]
+INFO:root:Epoch 26    loss=0.2113 [52.9 s]	dev=(HR@20:0.1237,NDCG@20:0.0531) [9.8 s]
+INFO:root:Epoch 27    loss=0.2102 [53.3 s]	dev=(HR@20:0.1214,NDCG@20:0.0528) [9.8 s]
+INFO:root:Epoch 28    loss=0.2092 [52.4 s]	dev=(HR@20:0.1269,NDCG@20:0.0536) [9.7 s]
+INFO:root:Epoch 29    loss=0.2086 [53.1 s]	dev=(HR@20:0.1253,NDCG@20:0.0525) [9.8 s]
+INFO:root:Epoch 30    loss=0.2071 [52.5 s]	dev=(HR@20:0.1230,NDCG@20:0.0539) [9.8 s]
+INFO:root:Early stop at 30 based on dev result.
+INFO:root:
+Best Iter(dev)=   21	 dev=(HR@20:0.1296,NDCG@20:0.0555) [1883.6 s] 
+INFO:root:Load model from ../model/LightGCN/LightGCN__MovieLens_1M__167__lr=0.001__l2=1e-06__emb_size=64__n_layers=3__batch_size=256.pt
+INFO:root:
+Dev  After Training: (HR@5:0.0496,NDCG@5:0.0337,HR@10:0.0749,NDCG@10:0.0418,HR@20:0.1296,NDCG@20:0.0555,HR@50:0.2248,NDCG@50:0.0742)
+INFO:root:
+Test After Training: (HR@5:0.0477,NDCG@5:0.0290,HR@10:0.0685,NDCG@10:0.0357,HR@20:0.1204,NDCG@20:0.0488,HR@50:0.2060,NDCG@50:0.0655)
+INFO:root:Saving top-100 recommendation results to: ../log/LightGCN\LightGCN__MovieLens_1M__167__lr=0\rec-LightGCN-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../log/LightGCN\LightGCN__MovieLens_1M__167__lr=0\rec-LightGCN-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-26 10:14:24 ---------------------------------------------

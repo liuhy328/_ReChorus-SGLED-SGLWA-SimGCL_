@@ -1,0 +1,72 @@
+INFO:root:Namespace(model_name='LightGCN', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 07:55:08 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 256         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0           
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 200         
+ eval_batch_size    | 256         
+ gpu                | 0           
+ l2                 | 1e-06       
+ lr                 | 0.001       
+ main_metric        | NDCG@20     
+ n_layers           | 3           
+ num_neg            | 1           
+ num_workers        | 5           
+ optimizer          | Adam        
+ random_seed        | 83          
+ save_final_results | 1           
+ test_all           | 1           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from data/MovieLens_1M\BaseReader.pkl
+INFO:root:#params: 586176
+INFO:root:LightGCN(
+  (encoder): LGCNEncoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.cuda.FloatTensor of size 3126x64 (cuda:0)]
+        (user_emb): Parameter containing: [torch.cuda.FloatTensor of size 6033x64 (cuda:0)]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0021,NDCG@5:0.0015,HR@10:0.0042,NDCG@10:0.0021,HR@20:0.0087,NDCG@20:0.0033,HR@50:0.0195,NDCG@50:0.0053)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.3699 [53.9 s]	dev=(HR@20:0.0902,NDCG@20:0.0375) [9.7 s] *
+INFO:root:Epoch 2     loss=0.3397 [52.7 s]	dev=(HR@20:0.0890,NDCG@20:0.0364) [9.8 s]
+INFO:root:Epoch 3     loss=0.3304 [53.3 s]	dev=(HR@20:0.0956,NDCG@20:0.0403) [9.8 s] *
+INFO:root:Epoch 4     loss=0.3046 [52.4 s]	dev=(HR@20:0.0984,NDCG@20:0.0419) [9.7 s] *
+INFO:root:Epoch 5     loss=0.2866 [53.1 s]	dev=(HR@20:0.0980,NDCG@20:0.0419) [9.8 s]
+INFO:root:Epoch 6     loss=0.2812 [52.4 s]	dev=(HR@20:0.1023,NDCG@20:0.0440) [9.7 s] *
+INFO:root:Epoch 7     loss=0.2735 [52.3 s]	dev=(HR@20:0.1038,NDCG@20:0.0451) [9.9 s] *
+INFO:root:Epoch 8     loss=0.2616 [52.4 s]	dev=(HR@20:0.1101,NDCG@20:0.0487) [9.9 s] *
+INFO:root:Epoch 9     loss=0.2528 [53.2 s]	dev=(HR@20:0.1144,NDCG@20:0.0526) [9.7 s] *
+INFO:root:Epoch 10    loss=0.2449 [52.1 s]	dev=(HR@20:0.1116,NDCG@20:0.0509) [9.8 s]
+INFO:root:Epoch 11    loss=0.2395 [52.6 s]	dev=(HR@20:0.1159,NDCG@20:0.0509) [9.8 s]
+INFO:root:Epoch 12    loss=0.2367 [52.4 s]	dev=(HR@20:0.1187,NDCG@20:0.0515) [9.7 s]
+INFO:root:Epoch 13    loss=0.2352 [52.9 s]	dev=(HR@20:0.1167,NDCG@20:0.0506) [9.8 s]
+INFO:root:Epoch 14    loss=0.2321 [52.2 s]	dev=(HR@20:0.1190,NDCG@20:0.0524) [9.8 s]
+INFO:root:Epoch 15    loss=0.2298 [53.1 s]	dev=(HR@20:0.1218,NDCG@20:0.0524) [9.7 s]
+INFO:root:Epoch 16    loss=0.2264 [52.4 s]	dev=(HR@20:0.1226,NDCG@20:0.0524) [9.8 s]
+INFO:root:Epoch 17    loss=0.2241 [52.9 s]	dev=(HR@20:0.1206,NDCG@20:0.0523) [9.7 s]
+INFO:root:Epoch 18    loss=0.2217 [52.8 s]	dev=(HR@20:0.1202,NDCG@20:0.0520) [9.8 s]
+INFO:root:Early stop at 18 based on dev result.
+INFO:root:
+Best Iter(dev)=    9	 dev=(HR@20:0.1144,NDCG@20:0.0526) [1128.3 s] 
+INFO:root:Load model from ../model/LightGCN/LightGCN__MovieLens_1M__83__lr=0.001__l2=1e-06__emb_size=64__n_layers=3__batch_size=256.pt
+INFO:root:
+Dev  After Training: (HR@5:0.0457,NDCG@5:0.0335,HR@10:0.0734,NDCG@10:0.0424,HR@20:0.1144,NDCG@20:0.0526,HR@50:0.2096,NDCG@50:0.0714)
+INFO:root:
+Test After Training: (HR@5:0.0424,NDCG@5:0.0270,HR@10:0.0644,NDCG@10:0.0341,HR@20:0.1141,NDCG@20:0.0466,HR@50:0.2022,NDCG@50:0.0637)
+INFO:root:Saving top-100 recommendation results to: ../log/LightGCN\LightGCN__MovieLens_1M__83__lr=0\rec-LightGCN-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../log/LightGCN\LightGCN__MovieLens_1M__83__lr=0\rec-LightGCN-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-26 08:14:56 ---------------------------------------------

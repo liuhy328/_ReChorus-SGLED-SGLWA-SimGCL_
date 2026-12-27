@@ -1,0 +1,90 @@
+INFO:root:Namespace(model_name='SGLED', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-25 13:24:51 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ adj_update_freq    | 0                   
+ batch_size         | 256                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ drop_ratio         | 0.1                 
+ dropout            | 0                   
+ early_stop         | 10                  
+ emb_size           | 64                  
+ epoch              | 200                 
+ eval_batch_size    | 256                 
+ gpu                | 0                   
+ l2                 | 1e-06               
+ lr                 | 0.001               
+ main_metric        | NDCG@20             
+ n_layers           | 3                   
+ num_neg            | 1                   
+ num_workers        | 5                   
+ optimizer          | Adam                
+ random_seed        | 0                   
+ save_final_results | 1                   
+ ssl_tau            | 0.2                 
+ ssl_weight         | 0.1                 
+ test_all           | 1                   
+ topk               | 5,10,20,50          
+===========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 1497344
+INFO:root:SGLED(
+  (encoder): LGCNEncoderSGL(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.cuda.FloatTensor of size 8714x64 (cuda:0)]
+        (user_emb): Parameter containing: [torch.cuda.FloatTensor of size 14682x64 (cuda:0)]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0003,NDCG@5:0.0002,HR@10:0.0008,NDCG@10:0.0004,HR@20:0.0019,NDCG@20:0.0007,HR@50:0.0047,NDCG@50:0.0012)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.9685 [31.7 s]	dev=(HR@20:0.0095,NDCG@20:0.0051) [33.4 s] *
+INFO:root:Epoch 2     loss=0.9671 [30.2 s]	dev=(HR@20:0.0140,NDCG@20:0.0067) [33.5 s] *
+INFO:root:Epoch 3     loss=0.9665 [31.5 s]	dev=(HR@20:0.0185,NDCG@20:0.0083) [35.7 s] *
+INFO:root:Epoch 4     loss=0.9655 [33.1 s]	dev=(HR@20:0.0250,NDCG@20:0.0108) [20.8 s] *
+INFO:root:Epoch 5     loss=0.9641 [17.7 s]	dev=(HR@20:0.0332,NDCG@20:0.0142) [17.3 s] *
+INFO:root:Epoch 6     loss=0.9619 [17.7 s]	dev=(HR@20:0.0429,NDCG@20:0.0186) [16.9 s] *
+INFO:root:Epoch 7     loss=0.9574 [17.6 s]	dev=(HR@20:0.0546,NDCG@20:0.0235) [17.4 s] *
+INFO:root:Epoch 8     loss=0.9472 [17.9 s]	dev=(HR@20:0.0670,NDCG@20:0.0291) [18.5 s] *
+INFO:root:Epoch 9     loss=0.9237 [28.7 s]	dev=(HR@20:0.0750,NDCG@20:0.0331) [30.8 s] *
+INFO:root:Epoch 10    loss=0.8810 [29.5 s]	dev=(HR@20:0.0838,NDCG@20:0.0372) [38.1 s] *
+INFO:root:Epoch 11    loss=0.8206 [28.6 s]	dev=(HR@20:0.0939,NDCG@20:0.0411) [17.4 s] *
+INFO:root:Epoch 12    loss=0.7332 [17.5 s]	dev=(HR@20:0.1004,NDCG@20:0.0434) [17.2 s] *
+INFO:root:Epoch 13    loss=0.6296 [17.1 s]	dev=(HR@20:0.1026,NDCG@20:0.0447) [16.4 s] *
+INFO:root:Epoch 14    loss=0.5614 [20.0 s]	dev=(HR@20:0.1032,NDCG@20:0.0450) [35.3 s] *
+INFO:root:Epoch 15    loss=0.5151 [31.2 s]	dev=(HR@20:0.1043,NDCG@20:0.0458) [34.2 s] *
+INFO:root:Epoch 16    loss=0.4817 [29.6 s]	dev=(HR@20:0.1049,NDCG@20:0.0459) [35.8 s] *
+INFO:root:Epoch 17    loss=0.4554 [30.3 s]	dev=(HR@20:0.1053,NDCG@20:0.0462) [35.4 s] *
+INFO:root:Epoch 18    loss=0.4355 [29.9 s]	dev=(HR@20:0.1068,NDCG@20:0.0466) [35.4 s] *
+INFO:root:Epoch 19    loss=0.4200 [30.5 s]	dev=(HR@20:0.1073,NDCG@20:0.0470) [35.1 s] *
+INFO:root:Epoch 20    loss=0.4076 [30.8 s]	dev=(HR@20:0.1076,NDCG@20:0.0468) [35.2 s]
+INFO:root:Epoch 21    loss=0.3975 [30.6 s]	dev=(HR@20:0.1078,NDCG@20:0.0471) [23.6 s] *
+INFO:root:Epoch 22    loss=0.3904 [17.2 s]	dev=(HR@20:0.1082,NDCG@20:0.0470) [16.6 s]
+INFO:root:Epoch 23    loss=0.3833 [16.4 s]	dev=(HR@20:0.1083,NDCG@20:0.0472) [16.9 s] *
+INFO:root:Epoch 24    loss=0.3784 [17.1 s]	dev=(HR@20:0.1077,NDCG@20:0.0471) [16.6 s]
+INFO:root:Epoch 25    loss=0.3747 [17.3 s]	dev=(HR@20:0.1073,NDCG@20:0.0469) [16.9 s]
+INFO:root:Epoch 26    loss=0.3712 [16.6 s]	dev=(HR@20:0.1073,NDCG@20:0.0471) [16.6 s]
+INFO:root:Epoch 27    loss=0.3681 [16.7 s]	dev=(HR@20:0.1073,NDCG@20:0.0470) [17.7 s]
+INFO:root:Epoch 28    loss=0.3667 [28.0 s]	dev=(HR@20:0.1073,NDCG@20:0.0471) [34.3 s]
+INFO:root:Epoch 29    loss=0.3640 [30.5 s]	dev=(HR@20:0.1079,NDCG@20:0.0472) [35.8 s]
+INFO:root:Epoch 30    loss=0.3629 [30.2 s]	dev=(HR@20:0.1079,NDCG@20:0.0471) [36.3 s]
+INFO:root:Epoch 31    loss=0.3615 [29.7 s]	dev=(HR@20:0.1070,NDCG@20:0.0470) [37.9 s]
+INFO:root:Epoch 32    loss=0.3602 [30.5 s]	dev=(HR@20:0.1067,NDCG@20:0.0469) [39.3 s]
+INFO:root:Early stop at 32 based on dev result.
+INFO:root:
+Best Iter(dev)=   23	 dev=(HR@20:0.1083,NDCG@20:0.0472) [1679.9 s] 
+INFO:root:Load model from ../model/SGLED/SGLED__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-06__emb_size=64__n_layers=3__batch_size=256__drop_ratio=0.1__ssl_weight=0.1__ssl_tau=0.2__adj_update_freq=0.pt
+INFO:root:
+Dev  After Training: (HR@5:0.0467,NDCG@5:0.0300,HR@10:0.0725,NDCG@10:0.0382,HR@20:0.1083,NDCG@20:0.0472,HR@50:0.1746,NDCG@50:0.0603)
+INFO:root:
+Test After Training: (HR@5:0.0294,NDCG@5:0.0197,HR@10:0.0485,NDCG@10:0.0258,HR@20:0.0732,NDCG@20:0.0320,HR@50:0.1236,NDCG@50:0.0419)
+INFO:root:Saving top-100 recommendation results to: ../log/SGLED\SGLED__Grocery_and_Gourmet_Food__0__lr=0\rec-SGLED-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../log/SGLED\SGLED__Grocery_and_Gourmet_Food__0__lr=0\rec-SGLED-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-25 13:57:45 ---------------------------------------------

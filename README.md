@@ -1,3 +1,26 @@
+## 本次复现新增模型
+
+本次复现在 `src/models/general/` 下新增三个对比学习模型，均复用 ReChorus 的 `BaseReader`、`BaseRunner` 与 `GeneralModel`，以 LightGCN 为骨干，统一采用 `test_all=1` 全量排序评估：
+
+| 模型 | 文件 | 对比视图 | 关键参数 |
+|---|---|---|---|
+| SGL-ED | `SGLED.py` | 两张 edge dropout 增强图 | `drop_ratio`, `ssl_weight`, `ssl_tau`, `adj_update_freq` |
+| SGL-WA | `SGLWA.py` | 原图两个相同视图 | `ssl_weight`, `ssl_tau` |
+| SimGCL | `SimGCL.py` | 两次独立嵌入均匀噪声 | `ssl_weight`, `ssl_tau`, `eps` |
+
+LightGCN 为已有基线，不参与对比学习。三个模型均以 `BPR + ssl_weight * (CL_user + CL_item)` 联合训练；`ssl_weight=0` 时 SimGCL 等价于 LightGCN，`eps=0` 时 SimGCL 等价于 SGL-WA。
+
+运行示例：
+
+```bash
+python src/main.py --model_name SimGCL --dataset MovieLens_1M \
+  --emb_size 64 --n_layers 3 --lr 1e-3 --l2 1e-6 --num_neg 1 \
+  --test_all 1 --main_metric NDCG@20 \
+  --ssl_weight 0.005 --ssl_tau 2.0 --eps 0.1 --random_seed 0
+````
+
+
+
 ![logo](./docs/_static/logo2.0.png)
 ---
 

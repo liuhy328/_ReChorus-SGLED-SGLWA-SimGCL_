@@ -1,0 +1,98 @@
+INFO:root:Namespace(model_name='LightGCN', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 02:37:55 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 256                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 10                  
+ emb_size           | 64                  
+ epoch              | 200                 
+ eval_batch_size    | 256                 
+ gpu                | 0                   
+ l2                 | 1e-06               
+ lr                 | 0.001               
+ main_metric        | NDCG@20             
+ n_layers           | 3                   
+ num_neg            | 1                   
+ num_workers        | 5                   
+ optimizer          | Adam                
+ random_seed        | 167                 
+ save_final_results | 1                   
+ test_all           | 1                   
+ topk               | 5,10,20,50          
+===========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 1497344
+INFO:root:LightGCN(
+  (encoder): LGCNEncoder(
+    (embedding_dict): ParameterDict(
+        (item_emb): Parameter containing: [torch.cuda.FloatTensor of size 8714x64 (cuda:0)]
+        (user_emb): Parameter containing: [torch.cuda.FloatTensor of size 14682x64 (cuda:0)]
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0005,NDCG@5:0.0003,HR@10:0.0011,NDCG@10:0.0005,HR@20:0.0025,NDCG@20:0.0008,HR@50:0.0054,NDCG@50:0.0014)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5193 [14.4 s]	dev=(HR@20:0.0365,NDCG@20:0.0142) [16.7 s] *
+INFO:root:Epoch 2     loss=0.4138 [13.6 s]	dev=(HR@20:0.0541,NDCG@20:0.0215) [16.7 s] *
+INFO:root:Epoch 3     loss=0.3694 [13.3 s]	dev=(HR@20:0.0642,NDCG@20:0.0258) [17.1 s] *
+INFO:root:Epoch 4     loss=0.3376 [13.5 s]	dev=(HR@20:0.0697,NDCG@20:0.0278) [16.9 s] *
+INFO:root:Epoch 5     loss=0.3111 [13.6 s]	dev=(HR@20:0.0727,NDCG@20:0.0292) [16.9 s] *
+INFO:root:Epoch 6     loss=0.2894 [13.1 s]	dev=(HR@20:0.0740,NDCG@20:0.0297) [16.6 s] *
+INFO:root:Epoch 7     loss=0.2715 [13.1 s]	dev=(HR@20:0.0760,NDCG@20:0.0305) [17.2 s] *
+INFO:root:Epoch 8     loss=0.2587 [13.5 s]	dev=(HR@20:0.0770,NDCG@20:0.0310) [16.7 s] *
+INFO:root:Epoch 9     loss=0.2436 [13.1 s]	dev=(HR@20:0.0774,NDCG@20:0.0312) [17.1 s] *
+INFO:root:Epoch 10    loss=0.2344 [24.3 s]	dev=(HR@20:0.0774,NDCG@20:0.0313) [34.5 s] *
+INFO:root:Epoch 11    loss=0.2265 [24.8 s]	dev=(HR@20:0.0782,NDCG@20:0.0317) [35.5 s] *
+INFO:root:Epoch 12    loss=0.2171 [24.3 s]	dev=(HR@20:0.0789,NDCG@20:0.0320) [34.5 s] *
+INFO:root:Epoch 13    loss=0.2089 [25.0 s]	dev=(HR@20:0.0798,NDCG@20:0.0324) [33.2 s] *
+INFO:root:Epoch 14    loss=0.2024 [23.4 s]	dev=(HR@20:0.0805,NDCG@20:0.0326) [21.4 s] *
+INFO:root:Epoch 15    loss=0.1946 [13.3 s]	dev=(HR@20:0.0818,NDCG@20:0.0329) [17.0 s] *
+INFO:root:Epoch 16    loss=0.1891 [13.4 s]	dev=(HR@20:0.0829,NDCG@20:0.0335) [17.2 s] *
+INFO:root:Epoch 17    loss=0.1832 [13.2 s]	dev=(HR@20:0.0838,NDCG@20:0.0339) [16.7 s] *
+INFO:root:Epoch 18    loss=0.1787 [13.2 s]	dev=(HR@20:0.0847,NDCG@20:0.0344) [17.1 s] *
+INFO:root:Epoch 19    loss=0.1695 [13.7 s]	dev=(HR@20:0.0849,NDCG@20:0.0345) [17.2 s] *
+INFO:root:Epoch 20    loss=0.1660 [13.1 s]	dev=(HR@20:0.0853,NDCG@20:0.0347) [17.3 s] *
+INFO:root:Epoch 21    loss=0.1598 [13.8 s]	dev=(HR@20:0.0854,NDCG@20:0.0349) [17.2 s] *
+INFO:root:Epoch 22    loss=0.1558 [13.3 s]	dev=(HR@20:0.0858,NDCG@20:0.0350) [17.5 s] *
+INFO:root:Epoch 23    loss=0.1506 [13.7 s]	dev=(HR@20:0.0876,NDCG@20:0.0356) [17.3 s] *
+INFO:root:Epoch 24    loss=0.1465 [13.6 s]	dev=(HR@20:0.0877,NDCG@20:0.0356) [17.4 s]
+INFO:root:Epoch 25    loss=0.1422 [13.7 s]	dev=(HR@20:0.0881,NDCG@20:0.0359) [17.1 s] *
+INFO:root:Epoch 26    loss=0.1394 [13.1 s]	dev=(HR@20:0.0888,NDCG@20:0.0360) [17.1 s] *
+INFO:root:Epoch 27    loss=0.1350 [13.6 s]	dev=(HR@20:0.0892,NDCG@20:0.0362) [17.4 s] *
+INFO:root:Epoch 28    loss=0.1316 [13.1 s]	dev=(HR@20:0.0892,NDCG@20:0.0363) [16.9 s] *
+INFO:root:Epoch 29    loss=0.1275 [13.1 s]	dev=(HR@20:0.0896,NDCG@20:0.0366) [21.2 s] *
+INFO:root:Epoch 30    loss=0.1245 [19.0 s]	dev=(HR@20:0.0898,NDCG@20:0.0365) [17.2 s]
+INFO:root:Epoch 31    loss=0.1223 [13.1 s]	dev=(HR@20:0.0900,NDCG@20:0.0366) [17.3 s]
+INFO:root:Epoch 32    loss=0.1188 [13.6 s]	dev=(HR@20:0.0910,NDCG@20:0.0370) [17.3 s] *
+INFO:root:Epoch 33    loss=0.1170 [13.2 s]	dev=(HR@20:0.0909,NDCG@20:0.0369) [17.5 s]
+INFO:root:Epoch 34    loss=0.1138 [13.5 s]	dev=(HR@20:0.0918,NDCG@20:0.0376) [17.4 s] *
+INFO:root:Epoch 35    loss=0.1102 [18.8 s]	dev=(HR@20:0.0913,NDCG@20:0.0377) [36.4 s] *
+INFO:root:Epoch 36    loss=0.1102 [13.9 s]	dev=(HR@20:0.0909,NDCG@20:0.0374) [16.7 s]
+INFO:root:Epoch 37    loss=0.1067 [13.0 s]	dev=(HR@20:0.0913,NDCG@20:0.0373) [16.9 s]
+INFO:root:Epoch 38    loss=0.1048 [12.8 s]	dev=(HR@20:0.0918,NDCG@20:0.0375) [17.0 s]
+INFO:root:Epoch 39    loss=0.1046 [12.7 s]	dev=(HR@20:0.0911,NDCG@20:0.0375) [16.7 s]
+INFO:root:Epoch 40    loss=0.1020 [12.7 s]	dev=(HR@20:0.0914,NDCG@20:0.0374) [16.9 s]
+INFO:root:Epoch 41    loss=0.1012 [13.0 s]	dev=(HR@20:0.0914,NDCG@20:0.0376) [16.9 s]
+INFO:root:Epoch 42    loss=0.0990 [12.9 s]	dev=(HR@20:0.0915,NDCG@20:0.0375) [17.1 s]
+INFO:root:Epoch 43    loss=0.0980 [13.3 s]	dev=(HR@20:0.0904,NDCG@20:0.0373) [17.1 s]
+INFO:root:Epoch 44    loss=0.0964 [12.9 s]	dev=(HR@20:0.0913,NDCG@20:0.0376) [17.1 s]
+INFO:root:Early stop at 44 based on dev result.
+INFO:root:
+Best Iter(dev)=   35	 dev=(HR@20:0.0913,NDCG@20:0.0377) [1512.6 s] 
+INFO:root:Load model from ../model/LightGCN/LightGCN__Grocery_and_Gourmet_Food__167__lr=0.001__l2=1e-06__emb_size=64__n_layers=3__batch_size=256.pt
+INFO:root:
+Dev  After Training: (HR@5:0.0324,NDCG@5:0.0211,HR@10:0.0590,NDCG@10:0.0296,HR@20:0.0913,NDCG@20:0.0377,HR@50:0.1593,NDCG@50:0.0511)
+INFO:root:
+Test After Training: (HR@5:0.0229,NDCG@5:0.0147,HR@10:0.0434,NDCG@10:0.0213,HR@20:0.0683,NDCG@20:0.0276,HR@50:0.1166,NDCG@50:0.0371)
+INFO:root:Saving top-100 recommendation results to: ../log/LightGCN\LightGCN__Grocery_and_Gourmet_Food__167__lr=0\rec-LightGCN-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: ../log/LightGCN\LightGCN__Grocery_and_Gourmet_Food__167__lr=0\rec-LightGCN-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-26 03:05:49 ---------------------------------------------
